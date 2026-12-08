@@ -22,14 +22,14 @@ fi
 ok "24 vendored skills are already in .claude/skills/ (local-*, mkt-*, gsc-*)"
 
 echo "3. Git remotes (daily runs push to both)"
-git remote get-url buildup >/dev/null 2>&1 || git remote add buildup https://github.com/boxpackagingus/main-build-up
+git remote get-url buildup >/dev/null 2>&1 || git remote add buildup https://github.com/boxpackagingus/Main-Build-Up.git
 git config branch.main.remote origin; git config branch.main.merge refs/heads/main
 ok "origin = $(git remote get-url origin)"; ok "buildup = $(git remote get-url buildup)"
 
 echo "4. Environment variables (cloud environment settings > Edit)"
 for v in WP_URL WP_USER WP_APP_PASSWORD; do [ -n "${!v:-}" ] && ok "$v" || warn "$v missing (required to publish)"; done
 for v in CHIMERA_CONTACT_NAME CHIMERA_CONTACT_PHONE CHIMERA_CONTACT_EMAIL; do [ -n "${!v:-}" ] && ok "$v" || warn "$v missing (outreach sign-off)"; done
-for v in GSC_SERVICE_ACCOUNT_KEY_JSON GA4_PROPERTY_ID; do [ -n "${!v:-}" ] && ok "$v" || warn "$v not set (optional: without it Search Console data comes through Site Kit)"; done
+for v in GSC_SERVICE_ACCOUNT_KEY_JSON GSC_CREDENTIALS_PATH GA4_PROPERTY_ID; do [ -n "${!v:-}" ] && ok "$v" || warn "$v not set (optional: without it Search Console data comes through Site Kit)"; done
 
 echo "5. Network and secrets"
 code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://thechimeraai.com/wp-json/chimera/v1) ; [ "$code" = 200 ] && ok "thechimeraai.com reachable (plugin REST route answers)" || warn "thechimeraai.com/wp-json/chimera/v1 returned $code"

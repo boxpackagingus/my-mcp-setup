@@ -42,8 +42,8 @@ bash scripts/setup.sh             # installs, connects and checks; never publish
 ```
 
 Every line should say `[ok]`. Fix each `[todo]` with section 3, then tell Claude: **"Follow HANDBOOK.md and
-prompts/daily-run.md."** To start the automation again, recreate the scheduled task from
-`prompts/scheduled-task.md`.
+prompts/daily-run.md."** The daily run is paused (section 10); to resume it, set the scheduled task's prompt from
+`prompts/scheduled-task.md` and enable it, only when the user asks.
 
 ---
 
@@ -144,25 +144,26 @@ python3 content/build/interlink.py  # contextual + related internal links; stage
 
 ## 5. The daily run (what happens each morning)
 
-Full detail: `prompts/daily-run.md`. In order:
+Current plan (since 2026-11-23): **"Google focus plan from 2026-11-24"** in `prompts/daily-run.md`. It overrides the
+older "30 pages a day" and "5 blogs a day" sections, which stay in that file for history only. Goal: Google only, free
+only: more impressions, clicks, visits and leads from qualified searches. In order:
 
-1. `git pull`, `pip install -r requirements.txt`, `engine check`, `engine track`, `engine sitecheck`.
-2. **Opportunities:** `engine opportunities` (and `engine competitors` when competitors are listed).
-3. **Free workers:** `engine visibility`; 3-4 web searches for real Anaheim/Orange County link opportunities, added
-   with evidence to `data/link_prospects_raw.json`; `engine prospects`.
-4. **Outreach:** up to 3 emails a day from Gmail, only to published submission or news-tip addresses; facts checked;
-   no paid routes, no accounts, no repeats, no personal addresses; status set to `contacted`. Paid or broken routes
-   become `skip` with the reason. Copy goes in `data/outreach/YYYY-MM-DD.md` with `[brackets]` for contact details.
-5. **30 pages:** up to 15 existing pages fixed from `data/opportunities.json` (cannibalization, CTR and
-   striking-distance rewrites, money-page CRO) and about 15 new local buyer-intent pages (service or industry x Orange
-   County city, with genuine city-specific detail). No new national "seo for <industry>" pages unless a money query
-   asks for one.
-6. **5 blog posts** from verified news (Google Search blog, Search Central, Google Ads & Commerce, Maps).
-7. Banners (`engine heroes`), `interlink.py`, quality gate, `engine publish`, `engine sitecheck`.
+1. `git pull`, `engine check`, `engine track`, `engine sitecheck`, `engine opportunities`, `engine competitors`;
+   record each query in `data/focus_pages.json` (position, impressions, clicks vs last run).
+2. **3 focus pages a day** from `data/focus_pages.json` made the best page-1 answer: real substance, FAQs from real
+   Search Console queries, call + form near the top, links from the 5 most related pages. Never invent results,
+   reviews or prices.
+3. **Up to 10 title/meta rewrites** for pages with impressions and no clicks.
+4. **Up to 5 cannibalization fixes:** keep one page, de-optimise the others; list 301 merges for the user (never delete).
+5. **At most 3 new pages** (real Google searches with no page) and **at most 1 blog post** (a real Google question).
+6. **Authority:** link prospects (3-4 web searches, `engine prospects`), up to 3 outreach emails under the outreach
+   rules (section 8), weekly work on one linkable asset.
+7. `engine heroes` for new pages, `interlink.py`, quality gate, `engine publish` (IndexNow + sitemap), `engine sitecheck`.
 8. **Dashboard refresh** (section 7), `data/last-run.md`, commit `Daily run YYYY-MM-DD`, push to `origin` and `buildup`.
-9. **Report to the user:** new pages and posts with URLs, pages fixed and why, money-query positions today vs
-   yesterday, whether AI named Chimera, outreach sent and replies, top 3 link opportunities, indexed pages,
-   impressions, clicks, visits, leads, failures, and anything the user must do.
+9. **Google-only report:** impressions, clicks, CTR, visits, leads (28 days vs last run); focus-query positions today vs
+   last run; titles rewritten and pages improved; outreach and replies; failures; what the user must do.
+
+`engine visibility` (AI answers) and Bing are no longer part of the run; the code for visibility stays in the repo.
 
 ---
 
@@ -259,25 +260,26 @@ Add/delete tools stay disabled (`GSC_ALLOW_DESTRUCTIVE=false`); browser OAuth is
 It needs a Google service-account JSON key file at the path in `GSC_CREDENTIALS_PATH`, with that service account
 added as a user on the thechimeraai.com Search Console property. Until then its tools return an auth error.
 
-## 10. State on 2026-11-18 (for context)
+## 10. State on 2026-12-08 (for context)
 
-- **Daily run PAUSED on 2026-11-20** at the user's request (scheduled task trig_018F1FKWfSqVZrcXAZijJoaA disabled).
-  Re-enable it with update_trigger enabled=true when the user asks.
-
-- 419 pages live; 239 indexed; last 28 days: 5,324 impressions, 10 clicks, 103 visits, 5 leads (3 are Claude test
-  leads named "... (ignore)" that can be deleted in WordPress).
-- 147 money queries tracked, 14 in the top 20. Strategy since 2026-11-16: fix money pages and add local
-  buyer-intent pages (city pages now cover most Orange County cities; see `content/published/seo-*.json`).
-- Plugin 1.7.8 live: short SEO titles (1.7.7) and the lead form fix (1.7.8: the hidden `action` input shadowed
-  `form.action`, so leads posted to "[object HTMLInputElement]" from Nov 5 to Nov 18).
-- AI visibility: Chimera named in 0 of 24 answers; Coalition Technologies, Directive Consulting, Titan Growth and
-  Single Grain named most.
-- Outreach sent so far: Orange County Business Journal and OC Startup Council (2026-11-16), no replies yet.
-  Verified but not yet used: Fullerton Observer, contact@fullertonobserver.com (Fullerton-related stories only).
-- Banner photo pool is nearly used up; fetch new Unsplash photos before the next runs.
-- The Main-Build-Up repo now lives at https://github.com/boxpackagingus/Main-Build-Up.git (the old lowercase URL
-  still redirects).
-- The authority gap (links and mentions) is the main limit; local link building is the priority.
+- **Daily run PAUSED since 2026-11-20** (scheduled task `trig_018F1FKWfSqVZrcXAZijJoaA`, disabled). The task still
+  stores the OLD prompt. To resume, only when the user asks: `update_trigger` with `prompt` = the text in
+  `prompts/scheduled-task.md` (the Google focus prompt), then `enabled=true`.
+- Last data (2026-11-20, 28 days, Site Kit): 419 pages, 273 indexed, 7,139 impressions, 12 clicks, 115 visits,
+  5 leads (3 are Claude test leads named "... (ignore)"; the user may delete them in WordPress). Impressions are spread
+  over ~1,600 queries at ~4 each; buyer searches had 0 clicks. Authority (links, reviews, Google Business Profile) is
+  the main limit, not page count.
+- Focus set: `data/focus_pages.json` (10 money searches: Anaheim, Orange County, local SEO OC, Irvine, Santa Ana,
+  Huntington Beach, Newport Beach, attorney SEO OC, estate planning attorney SEO, GEO agency OC).
+- Plugin 1.7.8 live (short SEO titles; lead form fix for the Nov 5-18 outage).
+- Waiting on the user: Google Business Profile status and review count; Google service-account key for direct Search
+  Console (`mcp-gsc` and `GSC_CREDENTIALS_PATH`); client industries to prioritise; any real case results or prices
+  they allow us to publish; replenishing the banner photo pool.
+- Outreach sent so far: Orange County Business Journal and OC Startup Council (2026-11-16), no replies recorded.
+  Verified, not yet used: Fullerton Observer, contact@fullertonobserver.com (Fullerton-related stories only).
+- Removed on purpose: Bing Webmaster worker (user: Google only); cnych/seo-mcp was declined (it bypasses Ahrefs
+  captchas through a paid solver).
+- Main-Build-Up repo: https://github.com/boxpackagingus/Main-Build-Up.git (old lowercase URL redirects).
 
 ---
 
